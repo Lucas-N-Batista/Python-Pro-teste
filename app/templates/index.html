@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <section class="grid-layout">
+        <section class="card form-card">
+            <h2>Nova tarefa</h2>
+            <form action="{{ url_for('main.create_task') }}" method="post" class="task-form">
+                <label for="title">Titulo</label>
+                <input id="title" name="title" type="text" maxlength="80" required>
+
+                <label for="description">Descricao</label>
+                <textarea id="description" name="description" rows="4" maxlength="240"></textarea>
+
+                <button type="submit">Adicionar tarefa</button>
+            </form>
+        </section>
+
+        <section class="card list-card">
+            <div class="section-heading">
+                <h2>Lista de tarefas</h2>
+                <span>{{ tasks|length }} item(ns)</span>
+            </div>
+
+            {% if tasks %}
+                <ul class="task-list">
+                    {% for task in tasks %}
+                        <li class="task-item {% if task.done %}task-done{% endif %}">
+                            <div>
+                                <h3>{{ task.title }}</h3>
+                                <p>{{ task.description or 'Sem descricao.' }}</p>
+                            </div>
+
+                            <div class="task-actions">
+                                <form action="{{ url_for('main.complete_task', task_id=task.id) }}" method="post">
+                                    <button type="submit" class="secondary-button">
+                                        {% if task.done %}Reabrir{% else %}Concluir{% endif %}
+                                    </button>
+                                </form>
+
+                                <form action="{{ url_for('main.remove_task', task_id=task.id) }}" method="post">
+                                    <button type="submit" class="danger-button">Excluir</button>
+                                </form>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="empty-state">Nenhuma tarefa cadastrada ate o momento.</p>
+            {% endif %}
+        </section>
+    </section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <section class="card feedback-card">
+        <h2>Pagina nao encontrada</h2>
+        <p>A rota acessada nao existe. Volte para a pagina inicial e tente novamente.</p>
+        <a href="{{ url_for('main.index') }}" class="link-button">Voltar ao inicio</a>
+    </section>
+{% endblock %}
